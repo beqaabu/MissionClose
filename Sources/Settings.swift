@@ -8,8 +8,8 @@ enum Settings {
     }
 
     enum ButtonSize: Int, CaseIterable {
-        case small = 16, medium = 20, large = 24
-        var title: String { ["Small", "Medium", "Large"][Self.allCases.firstIndex(of: self)!] }
+        case small = 16, medium = 20, large = 24, extraLarge = 32
+        var title: String { ["Small", "Medium", "Large", "Extra Large"][Self.allCases.firstIndex(of: self)!] }
     }
 
     private static let defaults = UserDefaults.standard
@@ -22,6 +22,21 @@ enum Settings {
     static var buttonSize: ButtonSize {
         get { ButtonSize(rawValue: defaults.integer(forKey: "buttonSize")) ?? .medium }
         set { defaults.set(newValue.rawValue, forKey: "buttonSize") }
+    }
+
+    /// The close button is always there; these two are optional. Their keyboard shortcuts work either way.
+    static var showMinimize: Bool {
+        get { defaults.object(forKey: "showMinimize") as? Bool ?? true }
+        set { defaults.set(newValue, forKey: "showMinimize") }
+    }
+
+    static var showFullScreen: Bool {
+        get { defaults.object(forKey: "showFullScreen") as? Bool ?? true }
+        set { defaults.set(newValue, forKey: "showFullScreen") }
+    }
+
+    static var buttons: [WindowAction] {
+        [.close] + (showMinimize ? [.minimize] : []) + (showFullScreen ? [.fullScreen] : [])
     }
 
     /// Show buttons on every thumbnail instead of only the hovered one.

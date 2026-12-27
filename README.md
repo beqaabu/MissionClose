@@ -62,8 +62,9 @@ All from the menu bar icon:
 | Setting | Options |
 | --- | --- |
 | **Button Corner** | Top left or top right of the thumbnail |
-| **Button Size** | Small, medium or large |
+| **Button Size** | Small, medium, large or extra large |
 | **Show Buttons** | Only on the hovered window, or on all of them |
+| **Extra Buttons** | Minimize and full screen, both on by default; turn off for just the **✕** (<kbd>⌘M</kbd> still works) |
 | **Confirm Before Quitting Apps** | First <kbd>⌥</kbd>-click arms the button, a second within 3 seconds quits |
 | **Updates** | **Check Now…**, and **Check Automatically (Daily)**, off by default |
 | **Launch at Login** | On by default |

@@ -102,18 +102,18 @@ final class WindowButtonView: NSView {
     }
 }
 
-/// A row of close / minimize / full-screen buttons floating above Mission Control.
+/// A row of close and, if enabled, minimize / full-screen buttons floating above Mission Control.
 final class WindowButtonsPanel: NSPanel {
     let size: CGFloat
     let buttons: [WindowButtonView]
     /// Row rect in AX / CGEvent coordinates (top-left origin), used for hit testing.
     private(set) var axFrame = CGRect.zero
 
-    init(size: CGFloat) {
+    init(size: CGFloat, actions: [WindowAction]) {
         let s = size
         let spacing = (s * 0.3).rounded()
         self.size = s
-        buttons = [WindowAction.close, .minimize, .fullScreen].map { WindowButtonView(action: $0, size: s) }
+        buttons = actions.map { WindowButtonView(action: $0, size: s) }
         let width = CGFloat(buttons.count) * s + CGFloat(buttons.count - 1) * spacing
         super.init(contentRect: NSRect(x: 0, y: 0, width: width, height: s),
                    styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
