@@ -97,7 +97,7 @@ final class Controller {
         for element in roots.flatMap(MissionControl.thumbnails(in:)) {
             guard let frame = element.frame else { continue }
             let key = ElementKey(element: element)
-            let panel = thumbs[key]?.panel ?? WindowButtonsPanel(size: size)
+            let panel = thumbs[key]?.panel ?? WindowButtonsPanel(size: size, actions: Settings.buttons)
             panel.place(on: frame, corner: corner)
             next[key] = Thumb(key: key, element: element, frame: frame, panel: panel)
         }

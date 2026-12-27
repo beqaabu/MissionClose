@@ -14,6 +14,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var cornerItems: [NSMenuItem] = []
     private var sizeItems: [NSMenuItem] = []
     private var showItems: [NSMenuItem] = []
+    private let minimizeItem = NSMenuItem(title: "Minimize", action: #selector(toggleMinimize), keyEquivalent: "")
+    private let fullScreenItem = NSMenuItem(title: "Full Screen", action: #selector(toggleFullScreen), keyEquivalent: "")
     private let confirmQuitItem = NSMenuItem(title: "Confirm Before Quitting Apps", action: #selector(toggleConfirmQuit), keyEquivalent: "")
     private let autoUpdateItem = NSMenuItem(title: "Check Automatically (Daily)", action: #selector(toggleAutomaticUpdates), keyEquivalent: "")
 
@@ -38,6 +40,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(submenu("Button Corner", cornerItems))
         menu.addItem(submenu("Button Size", sizeItems))
         menu.addItem(submenu("Show Buttons", showItems))
+        minimizeItem.target = self
+        fullScreenItem.target = self
+        menu.addItem(submenu("Extra Buttons", [minimizeItem, fullScreenItem]))
         confirmQuitItem.target = self
         menu.addItem(confirmQuitItem)
         menu.addItem(.separator())
@@ -73,6 +78,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         cornerItems.forEach { $0.state = $0.representedObject as? String == Settings.corner.rawValue ? .on : .off }
         sizeItems.forEach { $0.state = $0.representedObject as? Int == Settings.buttonSize.rawValue ? .on : .off }
         showItems.forEach { $0.state = $0.representedObject as? Bool == Settings.alwaysShow ? .on : .off }
+        minimizeItem.state = Settings.showMinimize ? .on : .off
+        fullScreenItem.state = Settings.showFullScreen ? .on : .off
         confirmQuitItem.state = Settings.confirmQuit ? .on : .off
         autoUpdateItem.state = UserDefaults.standard.bool(forKey: UpdateCheck.Key.automatic) ? .on : .off
     }
@@ -102,6 +109,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func setAlwaysShow(_ sender: NSMenuItem) {
         if let always = sender.representedObject as? Bool { Settings.alwaysShow = always }
+    }
+
+    @objc private func toggleMinimize() {
+        Settings.showMinimize.toggle()
+    }
+
+    @objc private func toggleFullScreen() {
+        Settings.showFullScreen.toggle()
     }
 
     @objc private func toggleConfirmQuit() {
